@@ -146,6 +146,14 @@ const Message = styled.div`
   white-space: pre-wrap;
 `;
 
+const SystemMessage = styled.div`
+  ${overflowBreakWord}
+
+  white-space: pre-wrap;
+  color:rgb(167, 167, 167);
+  font-style: italic;
+`;
+
 const Date = styled.time`
   flex: 0 0 auto;
   align-self: flex-end;
@@ -159,4 +167,4 @@ const Date = styled.time`
   }
 `;
 
-export { Item, Bubble, Index, Wrapper, Author, Message, Date };
+export { Item, Bubble, Index, Wrapper, Author, Message, SystemMessage, Date };

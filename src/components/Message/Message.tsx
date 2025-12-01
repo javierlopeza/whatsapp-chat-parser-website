@@ -41,6 +41,24 @@ function Message({
     </Linkify>
   );
 
+  message.message = message.message.replace(" ‎<Se editó este mensaje.>", "");
+
+  if (message.message === '‎Se eliminó este mensaje.') {
+    messageComponent = (
+      <Linkify componentDecorator={Link}>
+        <S.SystemMessage>⊘ This message was deleted</S.SystemMessage>
+      </Linkify>
+    );
+  }
+
+  if (message.message === '‎imagen omitida') {
+    messageComponent = (
+      <Linkify componentDecorator={Link}>
+        <S.SystemMessage>⊘ Opened</S.SystemMessage>
+      </Linkify>
+    );
+  }
+
   if (message.attachment) {
     messageComponent = (
       <Suspense fallback={`Loading ${message.attachment.fileName}...`}>
